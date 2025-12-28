@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sadhana</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  background: #FFF7F9;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #FFFFFF;
+  padding: 64px;
+  border-radius: 24px;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+/* ===== TITLES ===== */
+.happy {
+  font-family: 'Italiana', serif;
+  font-size: 44px;
+  color: #8B5E6B;
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.name {
+  font-family: 'Italiana', serif;
+  font-size: 36px;
+  letter-spacing: 0.22em;
+  color: #8B5E6B;
+  font-weight: 500; /* slightly bold */
+  margin-bottom: 40px;
+}
+
+/* ===== QUESTION ===== */
+.question {
+  font-size: 16px;
+  color: #3F3F46;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #EAD7DC;
+  background: #FAFAFA;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+input:focus {
+  border-color: #8B5E6B;
+}
+
+/* ===== BUTTON ===== */
+button {
+  background: #8B5E6B;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #7A515D;
+}
+
+/* ===== SHAKE (WRONG) ===== */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== FADE OUT ===== */
+.fade-out {
+  animation: fadeOut 0.6s ease forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+/* ===== POPUP ===== */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,247,249,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-card {
+  background: #FFFFFF;
+  padding: 48px;
+  border-radius: 24px;
+  width: 460px;
+  text-align: left;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.popup-title {
+  font-family: 'Italiana', serif;
+  font-size: 32px;
+  color: #8B5E6B;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.popup-text {
+  font-size: 15.5px;
+  color: #3F3F46;
+  line-height: 1.9;
+  font-weight: 500; /* slightly bold so visible */
+  margin-bottom: 32px;
+}
+
+.pdf-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #8B5E6B;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <div class="happy">Happy Birthday</div>
+  <div class="name">SADHANA</div>
+
+  <div class="question">
+    Small test 😌 <br>
+    What’s your nickname?
+  </div>
+
+  <input type="text" id="answer" placeholder="Type here">
+  <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-card">
+    <div class="popup-title">Hey Sadhana,</div>
+
+    <div class="popup-text">
+      Okay… this is a little late. <br><br>
+
+      It’s been <strong>four days</strong> since your birthday 😭  
+      and yes — I genuinely tried to be on time.  
+
+      I’m not a professional programmer,  
+      just someone who Googles, messes up, fixes things,  
+      and hopes the page doesn’t break.  
+
+      So yeah… sorry for the delay.  
+
+      But the wish?  
+      That part is real.  
+
+      Happy Birthday — once again 🤍
+    </div>
+<a href="./letter.pdf" class="pdf-btn" target="_blank">Open PDF</a>
+  </div>
+</div>
+
+<script>
+function checkAnswer() {
+  const ans = document.getElementById("answer").value.trim().toLowerCase();
+  const card = document.getElementById("card");
+
+  if (ans === "catwoman") {
+    document.getElementById("bgMusic").play();
+    card.classList.add("fade-out");
+
+    setTimeout(() => {
+      document.getElementById("popup").style.display = "flex";
+    }, 600);
+
+  } else {
+    card.style.animation = "shake 0.4s";
+    setTimeout(() => card.style.animation = "", 400);
+    alert("Nice try, imposter 😌");
+  }
+}
+</script>
+
+</body>
+</html>
+
